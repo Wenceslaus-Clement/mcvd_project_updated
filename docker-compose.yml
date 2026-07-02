@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  mcvd-xai:
+    build: .
+    container_name: mcvd_xai_system
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./models:/app/models
+      - ./features:/app/features
+      - ./sample_data:/app/sample_data
+      - ./xai_outputs:/app/xai_outputs
+      - ./data:/app/data
+    restart: unless-stopped

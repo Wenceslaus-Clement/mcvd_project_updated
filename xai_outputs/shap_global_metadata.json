@@ -1,0 +1,12 @@
+{
+    "num_samples": 561,
+    "num_features": 6,
+    "feature_names": [
+        "heart_rate_bpm",
+        "mean_amplitude",
+        "augmentation_index",
+        "num_peaks",
+        "num_segments",
+        "quality_score"
+    ]
+}

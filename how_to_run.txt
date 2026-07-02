@@ -1,0 +1,21 @@
+HOW TO RUN THE MICROVASCULAR DISEASE XAI SYSTEM
+
+1. Extract the ZIP file.
+
+2. Open the extracted folder.
+
+3. Double-click start.bat.
+
+4. Wait while the system installs the requirements.
+
+5. When the dashboard opens, click Browse files.
+
+6. Upload:
+   sample_data/test_ppg.csv
+
+7. The system will display:
+   - Signal preprocessing result
+   - Extracted biomarkers
+   - Predicted risk class
+   - Class probabilities
+   - SHAP explanation

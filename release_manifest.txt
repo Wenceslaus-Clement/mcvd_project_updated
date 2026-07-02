@@ -1,0 +1,43 @@
+===========================
+FILES TO INCLUDE IN CLIENT ZIP
+===========================
+
+ROOT FILES
+-----------
+app.py
+preprocessing.py
+feature_extraction.py
+modeling.py
+generate_test_ppg.py
+requirements.txt
+start.bat
+README.md
+HOW_TO_RUN.txt
+
+FOLDERS
+-------
+models/
+features/
+sample_data/
+data/
+xai_outputs/
+
+OPTIONAL
+--------
+docs/
+screenshots/
+
+===========================
+DO NOT INCLUDE
+===========================
+
+venv/
+__pycache__/
+datasets/
+mimic3wdb-matched/
+physionet.org/
+notebooks/
+*.ipynb
+old_models/
+temporary files
+.git/

@@ -1,0 +1,34 @@
+PROJECT TITLE:
+Explainable AI for Early Detection and Risk Stratification
+of Microvascular Disease Using Hemodynamic Biomarkers
+
+AUTHOR:
+Ernest
+
+TECHNOLOGIES:
+Python
+Streamlit
+Scikit-Learn
+XGBoost
+SHAP
+NumPy
+Pandas
+SciPy
+Matplotlib
+
+MODEL:
+Random Forest
+
+INPUT:
+PPG CSV Signal
+
+OUTPUT:
+Risk Prediction
+Class Probabilities
+SHAP Explainability
+
+START FILE:
+start.bat
+
+TEST FILE:
+sample_data/test_ppg.csv
