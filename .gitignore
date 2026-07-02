@@ -10,6 +10,10 @@ models/
 physionet.org/
 mimic3wdb-matched/
 features/
+models/
+features/
+physionet.org/
+mimic3wdb-matched/
 checkpoints/
 *.pkl
 *.joblib
