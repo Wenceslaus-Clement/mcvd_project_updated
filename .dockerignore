@@ -1,26 +1,56 @@
+# Git files
+.git/
+.gitignore
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
 
-venv/
-env/
-.venv/
-
-.git/
-.gitignore
-
-.vscode/
-.idea/
-
+# Large/raw datasets not needed for client package
+data/
 datasets/
-mimic3wdb-matched/
+raw_data/
+processed_data/
 physionet.org/
-notebooks/
+mimic3wdb-matched/
 
+# Logs and temporary files
+logs/
 *.log
 *.tmp
+*.temp
+*.bak
 
-dist/
-build/
-tmp/
+# Secrets
+.env
+.env.*
+secrets.json
+secrets.toml
+.streamlit/secrets.toml
+
+# Editor/system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Word/Office temporary files
+~$*.docx
+~$*.doc
+~$*.xlsx
+~$*.pptx
+
+# Audit script/output not needed inside Docker
+inspect_project.ps1
+project_audit.txt

@@ -8,5 +8,6 @@
         "num_peaks",
         "num_segments",
         "quality_score"
-    ]
+    ],
+    "is_multiclass": true
 }

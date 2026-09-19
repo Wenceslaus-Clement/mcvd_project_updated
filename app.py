@@ -530,6 +530,7 @@ def build_analysis_report(
     prediction,
     readable_prediction,
     proba,
+    risk_label_map=None,
     top_shap_features=None,
     lime_df=None,
     counterfactual_df=None,
@@ -551,7 +552,12 @@ def build_analysis_report(
     if proba is not None:
         buffer.write("Probability scores:\n")
         for i, prob in enumerate(proba):
-            buffer.write(f"  Class {i}: {float(prob):.6f}\n")
+            class_label = (
+                risk_label_map.get(i, f"Class {i}")
+                if isinstance(risk_label_map, dict)
+                else f"Class {i}"
+            )
+            buffer.write(f"  {class_label}: {float(prob):.6f}\n")
     buffer.write("\n")
 
     buffer.write("3. Extracted Hemodynamic Biomarkers\n")
@@ -600,10 +606,11 @@ def show_stepper(active=1):
 def show_risk_card(prediction, interpretation):
     pred_int = int(prediction)
     risk_class = "risk-low"
+
     if pred_int == 1:
-        risk_class = "risk-high"
-    elif pred_int == 2:
         risk_class = "risk-medium"
+    elif pred_int == 2:
+        risk_class = "risk-high"
 
     st.markdown(
         f"""
@@ -838,7 +845,8 @@ else:
     )
     st.stop()
 
-signal = pd.Series(signal).dropna().values
+signal = pd.to_numeric(pd.Series(signal), errors="coerce")
+signal = signal.replace([np.inf, -np.inf], np.nan).dropna().values
 
 if len(signal) < 50:
     st.error(
@@ -976,11 +984,13 @@ try:
     X_input = prepare_model_input(features, model_package)
     prediction = model.predict(X_input.values)[0]
 
-    risk_label_map = {
-        0: "Low Risk of Coronary Microvascular Dysfunction",
-        1: "High Risk of Possible Coronary Microvascular Dysfunction",
-        2: "Medium Risk of Coronary Microvascular Dysfunction",
+    risk_label_map = model_package.get("risk_label_mapping") or {
+        0: "Low Risk / No Risk Detected",
+        1: "Medium Risk",
+        2: "High Risk / Possible Microvascular Dysfunction",
     }
+
+    risk_label_map = {int(k): v for k, v in risk_label_map.items()}
 
     readable_prediction = risk_label_map.get(int(prediction), f"Class {prediction}")
 
@@ -1017,7 +1027,9 @@ with tab3:
     if proba is not None:
         prob_df = pd.DataFrame(
             {
-                "Risk Class": [f"Class {i}" for i in range(len(proba))],
+                "Risk Class": [
+                    risk_label_map.get(i, f"Class {i}") for i in range(len(proba))
+                ],
                 "Probability": [float(p) for p in proba],
             }
         )
@@ -1140,7 +1152,11 @@ with tab4:
         try:
             from lime.lime_tabular import LimeTabularExplainer
 
-            class_names = ["Low Risk", "High Risk", "Medium Risk"]
+            class_names = [
+                risk_label_map.get(0, "Low Risk"),
+                risk_label_map.get(1, "Medium Risk"),
+                risk_label_map.get(2, "High Risk"),
+            ]
 
             lime_explainer = LimeTabularExplainer(
                 training_data=np.array([X_input.iloc[0].values]),
@@ -1258,6 +1274,7 @@ with tab5:
         prediction=prediction,
         readable_prediction=readable_prediction,
         proba=proba,
+        risk_label_map=risk_label_map,
         top_shap_features=top_shap_features,
         lime_df=lime_df,
         counterfactual_df=counterfactual_df,
